@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyflow • Typing speed test</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(940px,92%);background:#f7f6f1;color:#202824;font:16px Arial,sans-serif}
+header,section,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:85px;border-bottom:1px solid #dbddd6}strong{font-size:25px;letter-spacing:-1px}strong i{display:inline-block;width:8px;height:21px;transform:skew(-24deg);background:#fe622f;box-shadow:11px 0 #fe622f,22px 0 #fe622f;margin:0 28px 0 5px}
+header span{font-size:14px;color:#58635c}section{margin:42px 0 22px}h1{font-size:clamp(26px,4vw,39px);letter-spacing:-1.6px;margin:0}
+nav{background:#eaeae3;padding:4px;border-radius:12px;gap:2px}
+button{cursor:pointer;color:inherit;background:none;border:none;padding:10px 17px;border-radius:9px;font:bold 14px Arial}
+button:hover{background:#deded7}button[aria-pressed=true],#reset{background:#202824;color:white}
+article{background:white;border:1px solid #dcdfd7;border-radius:22px;overflow:hidden;box-shadow:0 5px 12px #26362606}
+aside{position:relative;background:#f1eddf;display:flex;gap:7%;padding:29px 4%;border-bottom:4px solid #deded4}
+svg{position:absolute;right:0;bottom:0;height:100%;width:43%}
+aside div{z-index:1;font:bold 12px Arial;letter-spacing:1.4px;color:#636961}
+b{display:block;color:#212d26;letter-spacing:-2px;font: bold 41px Arial;margin-top:6px;font-variant-numeric:tabular-nums}
+#time{color:#cb4516}#bar{position:absolute;bottom:-4px;height:4px;left:0;background:#ff6736;width:100%}
+main{position:relative;margin:32px 4%;height:6.6em;font:clamp(20px,2.4vw,26px)/1.65 monospace;color:#818780;overflow:hidden}
+#words span{display:inline-block;white-space:pre}
+em{font-style:normal} .good{color:#17694f}.bad{color:#bb2838;background:#ffe1dd}.here{box-shadow:inset 2px 0 #ff6329}
+textarea{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;font-size:18px;resize:none}
+footer,.row{border-top:1px solid #e9ebe6;padding:18px 4%;color:#616762;font-size:14px}
+#reset{white-space:nowrap}#reset:hover{background:#394f42}
+h2{font-size:23px;letter-spacing:-.7px;margin:0}#clear{color:#726d64}
+#history{text-align:center;color:#68726c;padding:24px 0}
+.row{font-size:15px;color:#26392f}#history .row:first-child{border:none}
+#result{text-align:center;padding:1em 0;color:#24392d;font: bold 1.1em/1.6 Arial}
+small{display:block;font:16px Arial;margin-top:12px}
+@media(max-width:650px){section{margin:26px 0 16px;flex-wrap:wrap}svg{display:none}aside{justify-content:space-around}b{font-size:31px}header{height:66px}.row{font-size:12px;gap:4px}button{padding:10px 14px}main{margin:22px 5%}}
+</style>
+<header><strong><i></i>Keyflow</strong><span id="best">Personal best · — WPM</span></header>
+<section><h1>Typing speed test</h1><nav aria-label="Test duration"><button>15s</button><button>30s</button><button>60s</button></nav></section>
+<article>
+<aside>
+<div>TIME LEFT<b id="time"></b></div><div>WPM<b id="speed"></b></div><div>ACCURACY<b id="accuracy"></b></div>
+<svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="267" cy="58" r="40" fill="#ff814e"/>
+<path fill="#d6d4b8" d="M0 130L105 82 140 88 207 48 282 92 400 42V130"/>
+<path fill="#99ab90" d="M48 130L172 78 222 97 322 50 400 80V130"/>
+<path fill="#507464" d="M97 130Q166 93 234 103L400 59V130"/>
+<path fill="#233f37" d="M184 130Q310 116 400 77V130"/>
+<path fill="#ffcc88" d="M245 130Q331 113 297 106Q278 101 344 90Q294 101 308 104Q350 115 275 130"/>
+<path stroke="#34463a" fill="none" stroke-width="2" d="M148 38l8 4 7-6m9-11 6 3 6-5m10 14 5 3 6-5"/>
+</svg><div id="bar"></div></aside>
+<main><div id="words"></div><textarea aria-label="Type the displayed words" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><div id="result" role="status"></div></main>
+<footer><span id="hint"></span><button id="reset">↻ &nbsp; Restart</button></footer></article>
+<section><h2>Test history</h2><button id="clear">Clear history</button></section>
+<article id="history"></article><p id="warning" role="status"></p>
+<script src="app.js"></script></html>
